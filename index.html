@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Troca de Cor Simples</title>
+    <style>
+        /* Definimos o fundo inicial como azul */
+        body {
+            background-color: blue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            transition: background-color 0.5s ease; /* Suaviza a troca de cor */
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <button id="botaoCor">Mudar para Vermelho</button>
+
+    <script>
+        // Selecionamos o botão e o corpo da página
+        const botao = document.getElementById('botaoCor');
+        const corpo = document.body;
+
+        // Adicionamos o evento de clique
+        botao.addEventListener('click', () => {
+            // Se estiver azul, muda para vermelho. Se não, volta para azul.
+            if (corpo.style.backgroundColor === 'red') {
+                corpo.style.backgroundColor = 'blue';
+                botao.innerText = 'Mudar para Vermelho';
+            } else {
+                corpo.style.backgroundColor = 'red';
+                botao.innerText = 'Mudar para Azul';
+            }
+        });
+    </script>
+</body>
+</html>
